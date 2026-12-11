@@ -9,7 +9,7 @@ import com.accbdd.complicated_bees.block.entity.BeeNestBlockEntity;
 import com.accbdd.complicated_bees.registry.BlocksRegistration;
 import com.accbdd.complicated_bees.registry.ItemsRegistration;
 import com.accbdd.complicated_bees.registry.SpeciesRegistration;
-import com.bettercontent.bettercompatfixes.compat.bees.ColonyActivity;
+import com.bettercontent.betterbeeswarms.compat.bees.ColonyActivity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;

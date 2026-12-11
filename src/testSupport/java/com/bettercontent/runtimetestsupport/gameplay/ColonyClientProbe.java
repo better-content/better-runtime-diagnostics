@@ -3,9 +3,9 @@ package com.bettercontent.runtimetestsupport.gameplay;
 import com.accbdd.complicated_bees.bees.Species;
 import com.accbdd.complicated_bees.block.entity.BeeNestBlockEntity;
 import com.accbdd.complicated_bees.block.entity.ApiaryBlockEntity;
-import com.bettercontent.bettercompatfixes.client.bees.ColonySwarms;
-import com.bettercontent.bettercompatfixes.compat.bees.ColonyActivity;
-import com.bettercontent.bettercompatfixes.config.BcFixesClientConfig;
+import com.bettercontent.betterbeeswarms.client.bees.ColonySwarms;
+import com.bettercontent.betterbeeswarms.compat.bees.ColonyActivity;
+import com.bettercontent.betterbeeswarms.config.SwarmConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
 import net.minecraft.core.BlockPos;
@@ -35,8 +35,8 @@ public final class ColonyClientProbe {
         if (state != null || !List.of("occupied-nest", "empty-nest", "active-apiary", "inactive-apiary").contains(kind)
                 || !List.of("normal", "reduced", "minimal", "disabled", "range", "dense", "unload").contains(control)) throw new IllegalStateException("invalid/overlapping native colony window");
         state = kind; mode = control;
-        density = BcFixesClientConfig.BEE_SWARM_DENSITY.get(); particles = mc.options.particles().get();
-        BcFixesClientConfig.BEE_SWARM_DENSITY.set(control.equals("disabled") ? 0 : control.equals("dense") ? 4 : 2);
+        density = SwarmConfig.DENSITY.get(); particles = mc.options.particles().get();
+        SwarmConfig.DENSITY.set(control.equals("disabled") ? 0 : control.equals("dense") ? 4 : 2);
         mc.options.particles().set(control.equals("minimal") ? ParticleStatus.MINIMAL : control.equals("reduced") ? ParticleStatus.DECREASED : ParticleStatus.ALL);
         startTick = -1; completed = false; colorWindow = false; expectedSpecies = null; expectedRgb = 0;
         return Map.of("armed", true, "state", state, "control", mode);
@@ -95,7 +95,7 @@ public final class ColonyClientProbe {
             legacyCreation = GameplayClientProbe.nativeParticleCount("better_compat_fixes:colony_bee");
             tintedCreation = GameplayClientProbe.nativeParticleCount("better_compat_fixes:colony_bee_tinted_v1");
             creation = legacyCreation + tintedCreation;
-            submission = GameplayClientProbe.nativeParticleCount("submitted:com.bettercontent.bettercompatfixes.client.bees.ColonyBeeParticle");
+            submission = GameplayClientProbe.nativeParticleCount("submitted:com.bettercontent.betterbeeswarms.client.bees.ColonyBeeParticle");
             requests = ColonySwarms.emittedCount();
         }
         long elapsed = mc.level.getGameTime() - startTick;
@@ -104,7 +104,7 @@ public final class ColonyClientProbe {
         long tinted = GameplayClientProbe.nativeParticleCount("better_compat_fixes:colony_bee_tinted_v1") - tintedCreation;
         long created = GameplayClientProbe.nativeParticleCount("better_compat_fixes:colony_bee")
                 + GameplayClientProbe.nativeParticleCount("better_compat_fixes:colony_bee_tinted_v1") - creation;
-        long added = GameplayClientProbe.nativeParticleCount("submitted:com.bettercontent.bettercompatfixes.client.bees.ColonyBeeParticle") - submission;
+        long added = GameplayClientProbe.nativeParticleCount("submitted:com.bettercontent.betterbeeswarms.client.bees.ColonyBeeParticle") - submission;
         long emitted = ColonySwarms.emittedCount() - requests;
         {
             boolean positive = expected() && List.of("normal", "reduced", "dense").contains(mode);
@@ -121,7 +121,7 @@ public final class ColonyClientProbe {
             if (colorWindow) {
                 if (positive && (tinted <= 0 || legacy != 0)) throw new IllegalStateException("New native-color window requires typed engine creations and zero legacy creations");
                 var appearance = loaded ? ColonySwarms.bodyColor(mc.level.getBlockEntity(POS))
-                        : com.bettercontent.bettercompatfixes.compat.bees.DecodedColorScope.Sample.UNKNOWN;
+                        : com.bettercontent.betterbeeswarms.compat.bees.DecodedColorScope.Sample.UNKNOWN;
                 result.put("native_expected_species_id", expectedSpecies); result.put("native_expected_rgb", expectedRgb);
                 result.put("cosmetic_color_known", appearance.known()); result.put("cosmetic_body_rgb", appearance.rgb());
                 result.put("native_color_agreement", mode.equals("unload") ? !appearance.known() : colorMismatch(mc) == null);
@@ -131,7 +131,7 @@ public final class ColonyClientProbe {
     }
     public static Map<String, Object> finish(Minecraft mc) {
         if (state == null || !completed) throw new IllegalStateException("native colony window has not completed");
-        BcFixesClientConfig.BEE_SWARM_DENSITY.set(density); mc.options.particles().set(particles); state = null;
+        SwarmConfig.DENSITY.set(density); mc.options.particles().set(particles); state = null;
         return Map.of("restored", true, "origin", "fixture-only native settings restored after actual framebuffer capture");
     }
 }

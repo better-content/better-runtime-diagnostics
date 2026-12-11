@@ -49,6 +49,7 @@ val fixtureProviders = listOf(
     FixtureProvider("better-spirit-commerce", "1.0.1", "commerce"),
     FixtureProvider("better-spawns", "1.0.0", "spawns"),
     FixtureProvider("better-compat-fixes", "0.1.9", "compat"),
+    FixtureProvider("better-bee-swarms", "0.1.0", "swarms"),
     FixtureProvider("better-arena-trials", "0.1.0", "arena"),
     FixtureProvider("better-deaths-door", "1.0.0", "door"),
     FixtureProvider("better-rpg-progression", "1.0.1", "rpg"),
